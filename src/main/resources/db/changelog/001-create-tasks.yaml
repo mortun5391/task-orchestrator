@@ -1,0 +1,100 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-tasks
+      author: codex
+      changes:
+        - createTable:
+            tableName: tasks
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: type
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: priority
+                  type: varchar(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: varchar(15)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: payload_json
+                  type: jsonb
+              - column:
+                  name: result_json
+                  type: jsonb
+              - column:
+                  name: error_message
+                  type: text
+              - column:
+                  name: retry_count
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: max_retries
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: next_run_at
+                  type: timestamptz
+              - column:
+                  name: created_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+              - column:
+                  name: started_at
+                  type: timestamptz
+              - column:
+                  name: finished_at
+                  type: timestamptz
+              - column:
+                  name: worker_id
+                  type: varchar(128)
+        - createIndex:
+            tableName: tasks
+            indexName: idx_tasks_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: tasks
+            indexName: idx_tasks_priority
+            columns:
+              - column:
+                  name: priority
+        - createIndex:
+            tableName: tasks
+            indexName: idx_tasks_created_at
+            columns:
+              - column:
+                  name: created_at
+        - createIndex:
+            tableName: tasks
+            indexName: idx_tasks_next_run_at
+            columns:
+              - column:
+                  name: next_run_at
+        - createIndex:
+            tableName: tasks
+            indexName: idx_tasks_worker_id
+            columns:
+              - column:
+                  name: worker_id
